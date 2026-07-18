@@ -1,0 +1,169 @@
+#order-online {
+  --order-green: #22c55e;
+  --order-panel: #14151c;
+
+  padding: 32px 40px 100px;
+  text-align: center;
+}
+
+.order-online-sub {
+  margin: 0 0 28px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.tab {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  border-color: var(--order-green);
+  color: var(--order-green);
+}
+
+.tab.active {
+  background: var(--order-green);
+  border-color: var(--order-green);
+  color: #08240f;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 16px;
+  padding: 8px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.dish-card.selected {
+  border-color: var(--order-green);
+}
+
+.dish-image {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--order-panel);
+  margin-bottom: 6px;
+}
+
+.dish-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dish-price {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--order-panel);
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.dish-card h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.dish-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 145%;
+}
+
+.select-button {
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--order-green);
+  background: transparent;
+  color: var(--order-green);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.select-button:hover {
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.select-button.active {
+  background: var(--order-green);
+  color: #08240f;
+}
+
+.order-summary {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--order-panel);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  z-index: 20;
+}
+
+.order-summary-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+.checkout-button {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--order-green);
+  color: #08240f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.checkout-button:hover {
+  filter: brightness(1.08);
+}

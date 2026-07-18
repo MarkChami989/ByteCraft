@@ -1,0 +1,94 @@
+#live-order {
+  --status-warning: #fab219;
+  --status-info: #3987e5;
+  --status-good: #0ca30c;
+
+  padding: 32px;
+  text-align: left;
+}
+
+.live-order-block {
+  margin-top: 40px;
+}
+
+.live-order-block h2 {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.order-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.order-card {
+  background: #14151c;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-id {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.status-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b0b0b;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.order-user {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.order-items {
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.order-kcal {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.status-button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+  font: inherit;
+}
+
+.status-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.status-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

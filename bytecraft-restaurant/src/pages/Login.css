@@ -57,3 +57,22 @@
   cursor: pointer;
   background: linear-gradient(90deg, #aa3bff, #ff5ea8);
 }
+
+.login-error {
+  margin: 0;
+  color: #e66767;
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-signup {
+  margin: 4px 0 0;
+  text-align: center;
+  color: #8b8a99;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.login-signup:hover {
+  color: var(--accent);
+}

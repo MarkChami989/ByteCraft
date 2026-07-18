@@ -1,17 +1,31 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import './Login.css'
 
-function Login() {
+function Login({ users, setCurrentUser }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
     if (username === 'admin' && password === 'admin1234') {
       navigate('/admin')
+      return
     }
+
+    const matchedUser = users.find(
+      (user) => user.username === username && user.password === password,
+    )
+    if (matchedUser) {
+      setCurrentUser(matchedUser.username)
+      navigate('/user')
+      return
+    }
+
+    setError('Invalid username or password')
   }
 
   return (
@@ -32,9 +46,13 @@ function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+        {error && <p className="login-error">{error}</p>}
         <button type="submit" className="login-button">
           Log in
         </button>
+        <Link to="/signup" className="login-signup">
+          Sign up
+        </Link>
       </form>
     </section>
   )

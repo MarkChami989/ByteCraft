@@ -1,0 +1,131 @@
+#menu {
+  --status-good: #0ca30c;
+  --status-critical: #d03b3b;
+
+  padding: 32px;
+  text-align: left;
+}
+
+.menu-block {
+  margin-top: 40px;
+}
+
+.menu-block h2 {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.ingredient-card {
+  background: #14151c;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.ingredient-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ingredient-header h3 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.switch-track::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--status-good);
+}
+
+.switch input:checked + .switch-track::before {
+  transform: translateX(16px);
+}
+
+.switch-text {
+  font-size: 13px;
+}
+
+.switch-text.ok {
+  color: var(--status-good);
+}
+
+.switch-text.out {
+  color: var(--status-critical);
+}
+
+.field-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.guardrail {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.guardrail label,
+.price-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text);
+  flex: 1;
+}
+
+.guardrail input,
+.price-input input {
+  background: #1e1f28;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--text-h);
+  font: inherit;
+}

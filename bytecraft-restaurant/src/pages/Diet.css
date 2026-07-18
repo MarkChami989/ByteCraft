@@ -1,0 +1,78 @@
+#diet {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.diet-card {
+  width: 100%;
+  max-width: 360px;
+  background: #14151c;
+  border-radius: 16px;
+  padding: 40px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.diet-title {
+  margin: 0;
+  color: #fff;
+  font-size: 26px;
+}
+
+.diet-sub {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.diet-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diet-option {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #262836;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.diet-option:hover {
+  border-color: var(--accent);
+}
+
+.diet-option.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #08060d;
+  font-weight: 600;
+}
+
+.diet-button {
+  margin-top: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(90deg, #aa3bff, #ff5ea8);
+}
+
+.diet-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

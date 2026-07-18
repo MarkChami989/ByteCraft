@@ -10,6 +10,15 @@ function Navbar() {
       <NavLink to="/user" className={({ isActive }) => (isActive ? 'active' : '')}>
         User
       </NavLink>
+      <NavLink to="/diet" className={({ isActive }) => (isActive ? 'active' : '')}>
+        Diet
+      </NavLink>
+      <NavLink to="/order-online" className={({ isActive }) => (isActive ? 'active' : '')}>
+        Order Online
+      </NavLink>
+      <NavLink to="/payment" className={({ isActive }) => (isActive ? 'active' : '')}>
+        Pay by Visa
+      </NavLink>
     </nav>
   )
 }

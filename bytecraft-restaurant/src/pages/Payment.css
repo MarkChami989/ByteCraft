@@ -1,0 +1,125 @@
+#payment {
+  --pay-green: #22c55e;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.payment-card {
+  width: 100%;
+  max-width: 460px;
+  background: #14151c;
+  border-radius: 16px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
+
+.payment-title {
+  margin: 0 0 8px;
+  text-align: center;
+  color: #fff;
+  font-size: 26px;
+}
+
+.payment-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+  flex: 1;
+}
+
+.payment-card input,
+.payment-card select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #1e1f28;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 400;
+}
+
+.payment-row {
+  display: flex;
+  gap: 16px;
+}
+
+.payment-cvv {
+  max-width: 100px;
+}
+
+.payment-row-end {
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.payment-expiration {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.payment-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.payment-expiration-selects {
+  display: flex;
+  gap: 8px;
+}
+
+.payment-cards {
+  display: flex;
+  gap: 6px;
+}
+
+.card-badge {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.card-visa {
+  background: #1a3a8f;
+}
+
+.card-mastercard {
+  background: #b3161e;
+}
+
+.card-amex {
+  background: #2596d6;
+}
+
+.payment-button {
+  margin-top: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  color: #08240f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--pay-green);
+}
+
+.payment-button:hover {
+  filter: brightness(1.08);
+}
