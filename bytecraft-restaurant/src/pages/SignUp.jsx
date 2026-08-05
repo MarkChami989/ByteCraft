@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import './SignUp.css'
 
-function SignUp({ users, setUsers }) {
+function SignUp() {
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [username, setUsername] = useState('')
@@ -12,28 +12,27 @@ function SignUp({ users, setUsers }) {
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setError('')
 
-    if (users.some((user) => user.username === username)) {
-      setError('That username is already taken')
-      return
+    try {
+      const response = await fetch('http://localhost:5001/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName, lastName, username, password, email, phone }),
+      })
+      const data = await response.json()
+
+      if (!response.ok) {
+        setError(data.error ?? 'Could not create account')
+        return
+      }
+
+      navigate('/login')
+    } catch {
+      setError('Could not reach the server. Is the backend running?')
     }
-
-    setUsers((prev) => [
-      ...prev,
-      {
-        firstName,
-        lastName,
-        username,
-        password,
-        email,
-        phone,
-        diet: 'Unspecified',
-        vip: false,
-      },
-    ])
-    navigate('/login')
   }
 
   return (

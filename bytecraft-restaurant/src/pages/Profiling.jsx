@@ -1,15 +1,49 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Profiling.css'
 
 const HIGH_CALORIE_THRESHOLD = 1500
+const DIET_OPTIONS = ['Keto', 'High Protein', 'Vegan', 'Unspecified']
 
 function Profiling({ orders, users, setUsers }) {
   const [promoCodes, setPromoCodes] = useState({})
+
+  useEffect(() => {
+    fetch('http://localhost:5001/api/users')
+      .then((res) => res.json())
+      .then((data) => setUsers(data))
+      .catch(() => {})
+  }, [setUsers])
 
   const toggleVip = (username) => {
     setUsers((prev) =>
       prev.map((user) => (user.username === username ? { ...user, vip: !user.vip } : user)),
     )
+  }
+
+  const updateDiet = async (username, diet) => {
+    setUsers((prev) =>
+      prev.map((user) => (user.username === username ? { ...user, diet } : user)),
+    )
+    try {
+      await fetch('http://localhost:5001/api/diet', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, diet }),
+      })
+    } catch {
+      // keep the local update even if the backend is unreachable
+    }
+  }
+
+  const deleteDiet = async (username) => {
+    setUsers((prev) =>
+      prev.map((user) => (user.username === username ? { ...user, diet: 'Unspecified' } : user)),
+    )
+    try {
+      await fetch(`http://localhost:5001/api/diet/${username}`, { method: 'DELETE' })
+    } catch {
+      // keep the local update even if the backend is unreachable
+    }
   }
 
   const generatePromoCode = (diet) => {
@@ -55,6 +89,7 @@ function Profiling({ orders, users, setUsers }) {
                   <th>Phone</th>
                   <th>Diet</th>
                   <th>VIP</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -64,13 +99,29 @@ function Profiling({ orders, users, setUsers }) {
                     <td>{user.username}</td>
                     <td>{user.email || '—'}</td>
                     <td>{user.phone || '—'}</td>
-                    <td>{user.diet}</td>
+                    <td>
+                      <select
+                        value={user.diet}
+                        onChange={(e) => updateDiet(user.username, e.target.value)}
+                      >
+                        {DIET_OPTIONS.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
                     <td>
                       <input
                         type="checkbox"
                         checked={user.vip}
                         onChange={() => toggleVip(user.username)}
                       />
+                    </td>
+                    <td>
+                      <button type="button" onClick={() => deleteDiet(user.username)}>
+                        Clear diet
+                      </button>
                     </td>
                   </tr>
                 ))}

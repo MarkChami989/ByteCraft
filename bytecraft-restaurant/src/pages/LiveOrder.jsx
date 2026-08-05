@@ -9,15 +9,23 @@ const STATUS_COLORS = {
 }
 
 function LiveOrder({ orders, setOrders }) {
-  const advanceStatus = (id) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== id) return order
-        const nextIndex = STATUS_FLOW.indexOf(order.status) + 1
-        if (nextIndex >= STATUS_FLOW.length) return order
-        return { ...order, status: STATUS_FLOW[nextIndex] }
-      }),
-    )
+  const advanceStatus = async (id) => {
+    const order = orders.find((o) => o.id === id)
+    const nextIndex = STATUS_FLOW.indexOf(order.status) + 1
+    if (nextIndex >= STATUS_FLOW.length) return
+    const nextStatus = STATUS_FLOW[nextIndex]
+
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status: nextStatus } : o)))
+
+    try {
+      await fetch(`http://localhost:5001/api/orders/${id}/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: nextStatus }),
+      })
+    } catch {
+      // keep the local update even if the backend is unreachable
+    }
   }
 
   return (

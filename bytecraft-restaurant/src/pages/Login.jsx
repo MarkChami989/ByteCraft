@@ -2,30 +2,49 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import './Login.css'
 
-function Login({ users, setCurrentUser }) {
+function Login({ setCurrentUser, setIsAdmin, setUsers }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setError('')
 
-    if (username === 'admin' && password === 'admin1234') {
-      navigate('/admin')
-      return
-    }
+    try {
+      const response = await fetch('http://localhost:5001/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      })
+      const data = await response.json()
 
-    const matchedUser = users.find(
-      (user) => user.username === username && user.password === password,
-    )
-    if (matchedUser) {
-      setCurrentUser(matchedUser.username)
+      if (!response.ok) {
+        setError(data.error ?? 'Invalid username or password')
+        return
+      }
+
+      if (data.role === 'admin') {
+        setIsAdmin(true)
+        setCurrentUser(null)
+        navigate('/admin')
+        return
+      }
+
+      setIsAdmin(false)
+      setCurrentUser(data.username)
+      setUsers((prev) => {
+        const exists = prev.some((u) => u.username === data.username)
+        const entry = { username: data.username, diet: data.diet, vip: data.vip }
+        return exists
+          ? prev.map((u) => (u.username === data.username ? { ...u, ...entry } : u))
+          : [...prev, entry]
+      })
       navigate('/user')
-      return
+    } catch {
+      setError('Could not reach the server. Is the backend running?')
     }
-
-    setError('Invalid username or password')
   }
 
   return (

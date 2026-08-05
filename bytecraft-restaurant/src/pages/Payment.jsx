@@ -23,24 +23,49 @@ function Payment({ users, currentUser, setOrders }) {
   const dishes = location.state?.dishes ?? []
   const user = users.find((u) => u.username === currentUser)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     const items = dishes.length > 0
       ? dishes.slice(0, 3).map((dish) => ({ ingredient: dish.name, grams: null }))
       : [{ ingredient: 'Chef\'s Choice', grams: null }]
 
-    const newOrder = {
-      id: Date.now(),
-      user: currentUser ?? 'guest',
-      diet: user?.diet ?? 'Unspecified',
-      items,
-      kcal: Math.floor(600 + Math.random() * 300),
-      status: 'Preparing',
-      orderType,
+    // Save the card on file for this user - never sends the CVV, and only
+    // the last 4 digits of the card number are persisted server-side.
+    if (currentUser) {
+      try {
+        await fetch('http://localhost:5001/api/cards', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: currentUser, owner, cardNumber, expMonth, expYear }),
+        })
+      } catch {
+        // don't block checkout if the card fails to save
+      }
     }
 
-    setOrders((prev) => [...prev, newOrder])
+    const orderPayload = {
+      username: currentUser ?? 'guest',
+      diet: user?.diet ?? 'Unspecified',
+      orderType,
+      kcal: Math.floor(600 + Math.random() * 300),
+      items,
+    }
+
+    try {
+      const response = await fetch('http://localhost:5001/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderPayload),
+      })
+      const savedOrder = await response.json()
+      if (response.ok) {
+        setOrders((prev) => [...prev, savedOrder])
+      }
+    } catch {
+      // still let the user through even if the backend is unreachable
+    }
+
     navigate('/user')
   }
 
